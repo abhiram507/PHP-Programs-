@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PHP Programs Lab Manual</title>
+<meta name="claude:search" content="A reference page listing 14 PHP lab programs (hello world, date formatting, Fibonacci, functions, arrays, string functions, forms, cookies, sessions, MySQL connection) each with full copy-paste-ready source code and sample output, plus a one-click copy button on every code and output block. Resembles a programming lab manual or cheat sheet.">
+<style>
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f1f4;
+  --text: #1b1e23;
+  --text-muted: #5b6270;
+  --border: #e1e3e8;
+  --accent: #5b5bd6;
+  --accent-text: #ffffff;
+  --code-bg: #ffffff;
+  --code-text: #1b1e23;
+  --code-border: #d7d9e0;
+  --output-bg: #ffffff;
+  --output-text: #1b1e23;
+  --btn-bg: #2a2b38;
+  --btn-bg-hover: #3a3c4d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14151a;
+    --surface: #1b1d24;
+    --surface-2: #22242d;
+    --text: #e9eaf0;
+    --text-muted: #9a9fae;
+    --border: #2d2f3a;
+    --accent: #8b8bf0;
+    --accent-text: #10111a;
+    --code-bg: #ffffff;
+    --code-text: #1b1e23;
+    --code-border: #3a3c4d;
+    --output-bg: #ffffff;
+    --output-text: #1b1e23;
+    --btn-bg: #2a2b38;
+    --btn-bg-hover: #3a3c4d;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14151a;
+  --surface: #1b1d24;
+  --surface-2: #22242d;
+  --text: #e9eaf0;
+  --text-muted: #9a9fae;
+  --border: #2d2f3a;
+  --accent: #8b8bf0;
+  --accent-text: #10111a;
+  --code-bg: #ffffff;
+  --code-text: #1b1e23;
+  --code-border: #3a3c4d;
+  --output-bg: #ffffff;
+  --output-text: #1b1e23;
+  --btn-bg: #2a2b38;
+  --btn-bg-hover: #3a3c4d;
+}
+* { box-sizing: border-box; }
+html {
+  scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--surface);
+}
+header.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header.topbar h1 {
+  font-size: 1.05rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.topbar .sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 18px 16px 60px;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+  overflow-x: auto;
+}
+.nav-link {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--text); border-color: var(--accent); }
+.program-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 22px;
+  scroll-margin-top: calc(70px + env(safe-area-inset-top, 0px));
+}
+.program-card h2 {
+  font-size: 1.02rem;
+  margin: 0 0 14px;
+  color: var(--text);
+  font-weight: 650;
+}
+.block { margin-bottom: 14px; }
+.block:last-child { margin-bottom: 0; }
+.block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 7px 10px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: 650;
+}
+.copy-btn {
+  appearance: none;
+  border: none;
+  background: var(--btn-bg);
+  color: var(--code-text);
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background 0.15s ease;
+}
+.copy-btn:hover { background: var(--btn-bg-hover); }
+.copy-btn.copied { background: #2f9e5c; color: #fff; }
+.code-block {
+  margin: 0;
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 14px;
+  border: 1px solid var(--code-border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+.output-block {
+  background: var(--output-bg);
+  color: var(--output-text);
+}
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  padding: 20px 0 10px;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>PHP Programs — Lab Manual</h1>
+    <div class="sub">14 programs · tap Copy on any code or output block</div>
+  </div>
+</header>
+<div class="container">
+  <nav class="nav">
+    <a href="#program-1" class="nav-link">1. Steps to create a PHP program to display “Hello”</a>
+<a href="#program-2" class="nav-link">2. Display today's date in different formats</a>
+<a href="#program-3" class="nav-link">3. Display Fibonacci series</a>
+<a href="#program-4" class="nav-link">4. Create functions and access its values</a>
+<a href="#program-5" class="nav-link">5. Create an array, access and modify array elements</a>
+<a href="#program-6" class="nav-link">6. Array related functions</a>
+<a href="#program-7" class="nav-link">7. String formatting functions</a>
+<a href="#program-8" class="nav-link">8. Read the employee details</a>
+<a href="#program-9" class="nav-link">9. Prepare the student marks list</a>
+<a href="#program-10" class="nav-link">10. Student registration form (textbox, checkbox, radio, select, submit)</a>
+<a href="#program-11" class="nav-link">11. Website registration form (textbox, checkbox, radio, select, submit)</a>
+<a href="#program-12" class="nav-link">12. Demonstrate passing variables and cookies</a>
+<a href="#program-13" class="nav-link">13. Track how many times a visitor has loaded the page</a>
+<a href="#program-14" class="nav-link">14. Connect MySQL server from your website</a>
+  </nav>
+  
+    <section class="program-card" id="program-1">
+      <h2>1. Steps to create a PHP program to display “Hello”</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Steps</span>
+          <button class="copy-btn" data-copy-target="steps-1">Copy</button>
+        </div>
+        <pre class="code-block" id="steps-1">Steps to create and run a PHP program
+1. Install XAMPP onto your PC from https://www.apachefriends.org/download.html and follow the steps to install.
+2. After installing, from Start -&gt; Open XAMPP Control Panel.
+3. In that Click Start button of Apache &amp;MySQL. Minimize it.
+4. If any error while opening xampp i.e, if RED color words then in the xampp Control panel click Quit.
+5. Now open Task manager ,search for TNSLSNR , select it and click End Task.
+6. Now again open XAMPP Control Panel and click start on Apache and MySQL and minimize it.
+7. Now open C:\xampp\htdocs folder and create a folder with your RollNo. Minimize it.
+8. Now open Notepad and write the php code.
+9. Save the file with filename.php in the “C:\xampp\htdocs folder\RollNo”. Minimize it.
+10. Now open web browser(GoogleChrome) and type there “localhost\RollNo\filename.php”.
+11. PHP program done.</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-1">Copy</button>
+        </div>
+        <pre class="code-block" id="code-1">&lt;?php
+echo “Hello! Welcome to PHP;
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-1">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-1">Hello! Welcome to PHP</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-2">
+      <h2>2. Display today's date in different formats</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-2">Copy</button>
+        </div>
+        <pre class="code-block" id="code-2">&lt;?php
+date_default_timezone_set("Asia/Kolkata");// Set timezone
+$today = time( ); // Original date (current timestamp)
+echo " Display date in various formats:&lt;br&gt;";
+echo "Default format: " . date("Y-m-d", $today) . "&lt;br&gt;";
+echo "Full date and time: " . date("l, F j, Y g:i A", $today) . "&lt;br&gt;";
+echo "Short date: " . date("m/d/Y", $today) . "&lt;br&gt;";
+echo "ISO 8601 format: " . date("c", $today) . "&lt;br&gt;";
+echo "Year only: " . date("Y", $today) . "&lt;br&gt;";
+echo "Month name: " . date("F", $today) . "&lt;br&gt;";
+echo "Day of the week: " . date("l", $today) . "&lt;br&gt;";
+echo "Time in 24-hour format: " . date("H:i:s", $today) . "&lt;br&gt;";
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-2">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-2">Display date in various formats:
+Default format: 2025-07-24
+Full date and time: Thursday, July 24, 2025 10:22 AM
+Short date: 07/24/2025
+ISO 8601 format: 2025-07-24T10:22:29+05:30
+Year only: 2025
+Month name: July
+Day of the week: Thursday
+Time in 24-hour format: 10:22:29</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-3">
+      <h2>3. Display Fibonacci series</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-3">Copy</button>
+        </div>
+        <pre class="code-block" id="code-3">&lt;?php
+// Number of terms to display
+$n = 10;
+// First two terms of Fibonacci series
+$first = 0;
+$second = 1;
+echo "Fibonacci Series up to $n terms:&lt;br&gt;";
+for ($i = 0; $i &lt; $n; $i++) 
+{
+ echo $first . " ";
+ $next = $first + $second;
+ $first = $second;
+ $second = $next;
+}
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-3">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-3">Fibonacci Series up to 10 terms:
+0 1 1 2 3 5 8 13 21 34</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-4">
+      <h2>4. Create functions and access its values</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-4">Copy</button>
+        </div>
+        <pre class="code-block" id="code-4">&lt;?php
+function add($x, $y) 
+{ 
+$z = $x + $y; 
+return $z; 
+} 
+echo "Using Pass by value &lt;br&gt;";
+echo "x = 2 y = 3 &lt;br&gt; Adding= " . add(2, 3)."&lt;br&gt;"; 
+function addByRef(&amp;$x, $y) { 
+echo "Using pass by reference &lt;br&gt;";
+echo "x= ".$x." y= ".$y."&lt;br&gt;";
+$x = $x + $y; 
+} 
+$a = 5; 
+addByRef($a, 3);
+echo "Adding = ". $a;
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-4">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-4">Using Pass by value 
+x = 2 y = 3 
+Adding= 5
+Using pass by reference 
+x= 5 y= 3
+Adding = 8</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-5">
+      <h2>5. Create an array, access and modify array elements</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-5">Copy</button>
+        </div>
+        <pre class="code-block" id="code-5">&lt;?php
+$fruits = array("Apple", "Banana", "Cherry");
+echo "Original list: &lt;br&gt;";
+foreach ($fruits as $i =&gt; $fruit)
+{
+echo "[$i] =&gt; $fruit &lt;br&gt;";
+}
+echo "&lt;br&gt;First fruit: " . $fruits[0] . "&lt;br&gt;"; 
+echo "Second fruit: " . $fruits[1] . "&lt;br&gt;"; 
+$fruits[1] = "Blueberry"; 
+$fruits[ ] = "Dragonfruit";
+echo "&lt;br&gt;Updated Fruits List:&lt;br&gt;";
+foreach ($fruits as $index =&gt; $fruit)
+{
+echo "[$index] =&gt; $fruit&lt;br&gt;"; 
+}
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-5">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-5">Original list: 
+[0] =&gt; Apple 
+[1] =&gt; Banana 
+[2] =&gt; Cherry 
+First fruit: Apple
+Second fruit: Banana
+Updated Fruits List:
+[0] =&gt; Apple
+[1] =&gt; Blueberry
+[2] =&gt; Cherry
+[3] =&gt; Dragonfruit</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-6">
+      <h2>6. Array related functions</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-6">Copy</button>
+        </div>
+        <pre class="code-block" id="code-6">&lt;?php
+$arr1 = array("Orange", "Pear", "Apple", "Mango");
+print_r($arr1);
+echo "Number of elements in array : " . count($arr1) . "&lt;br&gt;";
+sort($arr1); 
+echo "Sorted ";
+print_r($arr1);
+$k=array_search("Mango",$arr1);
+if ($k !== false)
+{ echo "Mango found at index: " . $k . "\n";}
+else { echo "Mango not found in the array.\n";}
+$rArr = array_reverse($arr1);
+echo "Reversed : ";
+print_r($rArr);
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-6">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-6">Array
+(
+ [0] =&gt; Orange
+ [1] =&gt; Pear
+ [2] =&gt; Apple
+ [3] =&gt; Mango
+)
+Number of elements in array : 4
+Sorted Array
+(
+ [0] =&gt; Apple
+ [1] =&gt; Mango
+ [2] =&gt; Orange
+ [3] =&gt; Pear
+)
+Mango found at index: 1
+Reversed : Array
+(
+ [0] =&gt; Pear
+ [1] =&gt; Orange
+ [2] =&gt; Mango
+ [3] =&gt; Apple
+)</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-7">
+      <h2>7. String formatting functions</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-7">Copy</button>
+        </div>
+        <pre class="code-block" id="code-7">&lt;?php
+$text = "Welcome to CRR College";
+echo "Length: " . strlen($text) . "&lt;br&gt;";
+echo "Reversed: " . strrev($text) . "&lt;br&gt;";
+echo "Uppercase: " . strtoupper($text) . "&lt;br&gt;";
+echo "Lowercase: " . strtolower($text) . "&lt;br&gt;";
+$pos = strpos($text, "World");
+echo "'CRR College' found at position: " . $pos . "&lt;br&gt;";
+echo "Substring : " . substr($text, 11) . "&lt;br&gt;";
+echo "After Replace with 'PHP': ".str_replace("CRR College", "PHP", $text)."&lt;br&gt;";
+$words = explode(" ", $text);
+echo "Words in string: ";
+print_r($words);
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-7">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-7">Length: 22
+Reversed: egelloC RRC ot emocleW
+Uppercase: WELCOME TO CRR COLLEGE
+Lowercase: welcome to crr college
+'CRR College' found at position: 
+Substring : CRR College
+Replace 'World' with 'PHP': Welcome to PHP
+Words in string: Array
+(
+ [0] =&gt; Welcome
+ [1] =&gt; to
+ [2] =&gt; CRR
+ [3] =&gt; College
+)</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-8">
+      <h2>8. Read the employee details</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-8">Copy</button>
+        </div>
+        <pre class="code-block" id="code-8">&lt;html&gt;
+&lt;head&gt; &lt;title&gt;Employee Details&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;h2&gt;Enter Employee Details&lt;/h2&gt;
+ &lt;form method="post" action=""&gt;
+ &lt;label for="emp_id"&gt;Employee ID:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="text" name="emp_id" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label for="emp_name"&gt;Employee Name:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="text" name="emp_name" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label for="emp_dept"&gt;Department:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="text" name="emp_dept" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;input type="submit" name="submit" value="Submit"&gt;
+ &lt;/form&gt;
+ &lt;?php
+ if (isset($_POST['submit'])) {
+ $emp_id = $_POST['emp_id'];
+ $emp_name = $_POST['emp_name'];
+ $emp_dept = $_POST['emp_dept'];
+ echo "&lt;h3&gt;Employee Details:&lt;/h3&gt;";
+ echo "Employee ID: " . ($emp_id) . "&lt;br&gt;";
+ echo "Employee Name: " . ($emp_name) . "&lt;br&gt;";
+ echo "Department: " . ($emp_dept) . "&lt;br&gt;";
+ }
+ ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-8">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-8">Employee Details:
+Employee ID : 123
+Employee Name : ABC
+Department: Computers</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-9">
+      <h2>9. Prepare the student marks list</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-9">Copy</button>
+        </div>
+        <pre class="code-block" id="code-9">&lt;html&gt;
+&lt;head&gt; 
+&lt;title&gt;Student Marks List&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt; &lt;h2&gt;Enter Student Marks&lt;/h2&gt;
+&lt;form method="post" action=" "&gt;
+ &lt;label for="roll_no"&gt;Roll Number:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="text" name="roll_no" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label for="name"&gt;Student Name:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="text" name="name" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label for="marks1"&gt;Marks in Subject 1:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="number" name="marks1" min="0" max="100" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label for="marks2"&gt;Marks in Subject 2:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="number" name="marks2" min="0" max="100" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label for="marks3"&gt;Marks in Subject 3:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="number" name="marks3" min="0" max="100" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;input type="submit" name="submit" value="Show Marks List"&gt; 
+&lt;/form&gt;
+ &lt;?php
+ if (isset($_POST['submit'])) 
+ {
+ $roll_no = $_POST['roll_no'];
+ $name = $_POST['name'];
+ $m1 = $_POST['marks1'];
+ $m2 = $_POST['marks2'];
+ $m3 = $_POST['marks3'];
+ $total = $m1 + $m2 + $m3;
+ $average = $total / 3;
+ echo "&lt;h3&gt;Student Marks List&lt;/h3&gt;";
+ echo "Roll Number: " . ($roll_no) . "&lt;br&gt;";
+ echo "Name: " . ($name) . "&lt;br&gt;";
+ echo "Subject 1: $m1&lt;br&gt;";
+ echo "Subject 2: $m2&lt;br&gt;";
+ echo "Subject 3: $m3&lt;br&gt;";
+ echo "&lt;strong&gt;Total Marks: $total&lt;/strong&gt;&lt;br&gt;";
+ echo "&lt;strong&gt;Average Marks: " . number_format($average, 2) . "&lt;/strong&gt;&lt;br&gt;"; 
+ }
+ ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-9">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-9">Student Marks List
+Roll Number: 123
+Name: ABC
+Subject 1: 65
+Subject 2: 60
+Subject 3: 55
+Total Marks: 180
+Average Marks: 60.00</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-10">
+      <h2>10. Student registration form (textbox, checkbox, radio, select, submit)</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-10">Copy</button>
+        </div>
+        <pre class="code-block" id="code-10">&lt;html&gt;
+&lt;head&gt; &lt;title&gt;Student Registration Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt; &lt;h2&gt;Student Registration Form&lt;/h2&gt;
+&lt;form method="post" action=""&gt; 
+&lt;!-- Text Boxes --&gt;
+ Name: &lt;input type="text" name="name" required&gt;&lt;br&gt;&lt;br&gt;
+ Email: &lt;input type="email" name="email" required&gt;&lt;br&gt;&lt;br&gt;
+&lt;!-- Radio Buttons --&gt;
+ Gender: &lt;input type="radio" name="gender" value="Male" required&gt; 
+ Male &lt;input type="radio" name="gender" value="Female"&gt; 
+ Female &lt;input type="radio" name="gender" value="Other"&gt; Other&lt;br&gt;&lt;br&gt;
+&lt;!-- Checkboxes --&gt;
+ Hobbies: &lt;input type="checkbox" name="hobbies[ ]" value="Reading"&gt; Reading
+ &lt;input type="checkbox" name="hobbies[ ]" value="Sports"&gt; Sports
+ &lt;input type="checkbox" name="hobbies[ ]" value="Music"&gt; Music
+ &lt;input type="checkbox" name="hobbies[ ]" value="Traveling"&gt; Traveling&lt;br&gt;&lt;br&gt;
+&lt;!-- Select Dropdown --&gt;
+ Course: &lt;select name="course" required&gt;
+ &lt;option value=""&gt;--Select--&lt;/option&gt;
+ &lt;option value="B.Tech"&gt;B.Tech&lt;/option&gt;
+ &lt;option value="B.Sc"&gt;B.Sc&lt;/option&gt;
+ &lt;option value="B.Com"&gt;B.Com&lt;/option&gt;
+ &lt;option value="BA"&gt;BA&lt;/option&gt; &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+&lt;!-- Submit Button --&gt;
+ &lt;input type="submit" name="submit" value="Register"&gt; 
+&lt;/form&gt;
+ &lt;?php
+ if (isset($_POST['submit'])) 
+ {
+ $name = htmlspecialchars($_POST['name']);
+ $email = htmlspecialchars($_POST['email']);
+ $gender = $_POST['gender'];
+ $course = $_POST['course'];
+ $hobbies = isset($_POST['hobbies']) ? $_POST['hobbies'] : [ ];
+ echo "&lt;h3&gt;Student Registration Details:&lt;/h3&gt;";
+ echo "Name: $name&lt;br&gt;";
+ echo "Email: $email&lt;br&gt;";
+ echo "Gender: $gender&lt;br&gt;";
+ echo "Course: $course&lt;br&gt;";
+ echo "Hobbies: " . implode(", ", $hobbies) . "&lt;br&gt;"; 
+ }
+ ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-10">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-10">Student Registration Details:
+Name: ABC
+Email: ABC@gmail.com
+Gender: Female
+Course: B.Sc
+Hobbies: Reading</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-11">
+      <h2>11. Website registration form (textbox, checkbox, radio, select, submit)</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-11">Copy</button>
+        </div>
+        <pre class="code-block" id="code-11">&lt;html&gt;
+&lt;head&gt;
+ &lt;title&gt;Website Registration Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;h2&gt;Website Registration Form&lt;/h2&gt;
+ &lt;form method="post" action=""&gt;
+ &lt;!-- Text Boxes --&gt;
+ Username: &lt;input type="text" name="username" required&gt;&lt;br&gt;&lt;br&gt;
+ Password: &lt;input type="password" name="password" required&gt;&lt;br&gt;&lt;br&gt;
+ Email: &lt;input type="email" name="email" required&gt;&lt;br&gt;&lt;br&gt;
+ &lt;!-- Radio Buttons --&gt;
+ Gender:
+ &lt;input type="radio" name="gender" value="Male" required&gt; Male
+ &lt;input type="radio" name="gender" value="Female"&gt; Female
+ &lt;input type="radio" name="gender" value="Other"&gt; Other&lt;br&gt;&lt;br&gt;
+ &lt;!-- Checkboxes --&gt;
+ Interests:
+ &lt;input type="checkbox" name="interests[ ]" value="Coding"&gt; Coding
+ &lt;input type="checkbox" name="interests[ ]" value="Gaming"&gt; Gaming
+ &lt;input type="checkbox" name="interests[ ]" value="Reading"&gt; Reading
+ &lt;input type="checkbox" name="interests[ ]" value="Music"&gt; Music&lt;br&gt;&lt;br&gt;
+ &lt;!-- Select Dropdown --&gt;
+ Country:
+ &lt;select name="country" required&gt;
+ &lt;option value=""&gt;--Select Country--&lt;/option&gt;
+ &lt;option value="India"&gt;India&lt;/option&gt;
+ &lt;option value="USA"&gt;USA&lt;/option&gt;
+ &lt;option value="UK"&gt;UK&lt;/option&gt;
+ &lt;option value="Australia"&gt;Australia&lt;/option&gt;
+ &lt;/select&gt;&lt;br&gt;&lt;br&gt;
+ &lt;!-- Submit Button --&gt;
+ &lt;input type="submit" name="submit" value="Register"&gt;
+ &lt;/form&gt;
+ &lt;?php
+ if (isset($_POST['submit'])) {
+ // Collect and sanitize input
+ $username = htmlspecialchars($_POST['username']);
+ $password = htmlspecialchars($_POST['password']);
+ $email = htmlspecialchars($_POST['email']);
+ $gender = $_POST['gender'];
+ $country = $_POST['country'];
+ $interests = isset($_POST['interests']) ? $_POST['interests'] : [];
+ // Display the submitted values
+ echo "&lt;h3&gt;Registration Details&lt;/h3&gt;";
+ echo "Username: $username&lt;br&gt;";
+ echo "Password: $password&lt;br&gt;"; // In real use, never display passwords!
+ echo "Email: $email&lt;br&gt;";
+ echo "Gender: $gender&lt;br&gt;";
+ echo "Country: $country&lt;br&gt;";
+ echo "Interests: " . implode(", ", $interests) . "&lt;br&gt;";
+ }
+ ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-11">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-11">Registration Details
+Username: ABC
+Password: 123
+Email: ABC@gmail.com
+Gender: Female
+Country: India
+Interests: Coding</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-12">
+      <h2>12. Demonstrate passing variables and cookies</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-12">Copy</button>
+        </div>
+        <pre class="code-block" id="code-12">&lt;?php
+// Set a cookie named "user" with value "Haripriya", expires in 1 hour
+setcookie("user", "Haripriya", time() + 3600, "/");
+?&gt;
+&lt;html&gt;
+&lt;head&gt;
+ &lt;title&gt;Cookie Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;h2&gt;PHP Cookie Example&lt;/h2&gt;
+ &lt;?php
+ // Check if cookie is set
+ if (isset($_COOKIE["user"])) {
+ echo "Welcome back, " . $_COOKIE["user"] . "!";
+ } else {
+ echo "Cookie named 'user' is not set yet. Please refresh the page.";
+ }
+ ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-12">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-12">PHP Cookie Example
+Cookie named 'user' is not set yet. Please refresh the page.
+PHP Cookie Example
+Welcome back, ABC!</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-13">
+      <h2>13. Track how many times a visitor has loaded the page</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-13">Copy</button>
+        </div>
+        <pre class="code-block" id="code-13">&lt;?php
+// Start the session
+session_start();
+// Check if counter exists
+if (isset($_SESSION['visit_count'])) {
+ $_SESSION['visit_count'] += 1;
+} else {
+ $_SESSION['visit_count'] = 1;
+}
+// Display the count
+echo "You have visited this page " . $_SESSION['visit_count'] . " times during this session.";
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-13">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-13">Note : Press Refresh(F5) again and again. Output changes
+You have visited this page 1 times during this session.
+You have visited this page 4 times during this session.</pre>
+      </div>
+    </section>
+
+    <section class="program-card" id="program-14">
+      <h2>14. Connect MySQL server from your website</h2>
+      <div class="block">
+        <div class="block-header">
+          <span>Steps</span>
+          <button class="copy-btn" data-copy-target="steps-14">Copy</button>
+        </div>
+        <pre class="code-block" id="steps-14">1. Open XAMPP Control Panel. Click Apache &amp; MYSQL 'Start' buttons.
+2. Select MYSQL-&gt;Admin. PhpMyAdmin page(window) is opened.
+3. Select Databases and Create a new database 'testdb' and select option 'Collation' and click 'Create'.
+4. You will go to 'Create New table' page. Enter the table name 'student', no. of columns and click 'Create' button.
+5. Enter the column name, type and size. To see the query select 'preview SQL' and then click 'Save'.
+6. Select Insert and the values of the columns and click 'Go'.
+7. Now open Notepad and enter the following code and Run the program.</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Code</span>
+          <button class="copy-btn" data-copy-target="code-14">Copy</button>
+        </div>
+        <pre class="code-block" id="code-14">&lt;?php
+$servername = "localhost";
+$username = "MySQL80";
+$password = "cse@123";
+$dbase="example";
+$conn = new mysqli($servername, $username, $password,$dbase);
+//For checking if connection is successful or not
+if ($conn-&gt;connect_error) {
+ die("Connection failed: " . $conn-&gt;connect_error);
+}
+echo "Connected successfully";
+?&gt;</pre>
+      </div>
+      <div class="block">
+        <div class="block-header">
+          <span>Output</span>
+          <button class="copy-btn" data-copy-target="output-14">Copy</button>
+        </div>
+        <pre class="code-block output-block" id="output-14">Connected successfully</pre>
+      </div>
+    </section>
+</div>
+<footer>All code reproduced as given — click Copy to grab any block instantly.</footer>
+<script>
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.copy-btn');
+  if(!btn) return;
+  var targetId = btn.getAttribute('data-copy-target');
+  var el = document.getElementById(targetId);
+  if(!el) return;
+  var text = el.textContent;
+  function fallbackCopy(t){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      return true;
+    }catch(err){ return false; }
+  }
+  function markCopied(){
+    var original = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(function(){
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 1400);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(markCopied, function(){
+      if(fallbackCopy(text)) markCopied();
+    });
+  } else {
+    if(fallbackCopy(text)) markCopied();
+  }
+});
+</script>
+</body>
+</html>
